@@ -128,9 +128,9 @@ func TestWildcardSearchFolders(t *testing.T) {
 		expected int // expected number of folders
 	}{
 		{"Match all folders starting with D", "D*", 2}, // Documents, Downloads
-		{"Match folders ending with s", "*s", 2},      // Documents, Downloads
-		{"Match 'home' folder", "home", 1},
-		{"Match 'user' folder", "user", 1},
+		{"Match folders ending with s", "*s", 4},        // Documents, Downloads, projects, notes
+		{"Match root include path", "/home/user", 1},
+		{"Match 'projects' folder", "projects", 1},
 		{"Match folders with 'doc'", "*doc*", 1}, // Documents
 		{"Match single char folders", "?", 0},    // No single char folders
 	}
@@ -168,10 +168,10 @@ func TestWildcardSearchByPath(t *testing.T) {
 		pattern  string
 		expected int // expected total results
 	}{
-		{"Match paths with /home/*", "/home/*", 3}, // /home/user folder and 2 files in /home/user
+		{"Match paths with /home/*", "/home/*", 10}, // root + all descendants
 		{"Match paths ending with .txt", "*.txt", 2},
-		{"Match paths with user/*", "*/user/*", 2}, // Files in /home/user
-		{"Match paths with Documents", "*Documents*", 3}, // Documents folder and 2 files in it (/Documents, /Documents/document.pdf, /Documents/test.go)
+		{"Match paths with user/*", "*/user/*", 9}, // everything under /home/user/
+		{"Match paths with Documents", "*Documents*", 5}, // Documents, notes, and 3 files under Documents
 	}
 
 	for _, tt := range tests {

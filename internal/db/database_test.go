@@ -43,13 +43,13 @@ func TestLoadDatabase(t *testing.T) {
 	}
 
 	// Verify index flags
-	expectedFlags := IndexFlagName | IndexFlagSize | IndexFlagModificationTime
+	expectedFlags := IndexFlagName | IndexFlagPath | IndexFlagSize | IndexFlagModificationTime
 	if db.IndexFlags != expectedFlags {
 		t.Errorf("Expected index flags %d, got %d", expectedFlags, db.IndexFlags)
 	}
 
 	// Verify folder names
-	expectedFolderNames := []string{"", "home", "user", "Documents", "Downloads"}
+	expectedFolderNames := []string{"/home/user", "Documents", "Downloads", "projects", "notes"}
 	for i, expected := range expectedFolderNames {
 		if i >= len(db.Folders) {
 			t.Fatalf("Not enough folders, expected at least %d", i+1)

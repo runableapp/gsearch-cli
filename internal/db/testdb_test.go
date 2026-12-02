@@ -44,7 +44,7 @@ func TestCreateTestDatabase(t *testing.T) {
 	}
 
 	// Verify index flags
-	expectedFlags := IndexFlagName | IndexFlagSize | IndexFlagModificationTime
+	expectedFlags := IndexFlagName | IndexFlagPath | IndexFlagSize | IndexFlagModificationTime
 	if db.IndexFlags != expectedFlags {
 		t.Errorf("Expected index flags %d, got %d", expectedFlags, db.IndexFlags)
 	}
